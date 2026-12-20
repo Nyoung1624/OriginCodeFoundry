@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Origin Code Foundry</title>
+  <meta name="claude:search" content="Contact page for Origin Code Foundry with location and hours, plus a project inquiry form for name, email, project type, budget, timeline and notes. Start-a-project form." />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="index.html"><img src="images/favicon.png" alt="" /><span>ORIGIN CODE <b>FOUNDRY</b></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel">
+      <p class="eyebrow">Contact</p>
+      <h1>Start a project.</h1>
+      <p class="lede">Tell us about your team and what you want to build. We'll follow up within one business day.</p>
+
+      <div class="contact-grid">
+        <div class="info-list">
+          <div class="info-item">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+            <div><small>Location</small><strong>Northern Indiana — serving clients remotely</strong></div>
+          </div>
+          <div class="info-item">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div><small>Hours</small><strong>Mon–Fri, 9am–5pm ET</strong></div>
+          </div>
+        </div>
+
+        <form id="contactForm">
+          <div class="form-row">
+            <label><span>Name *</span><input id="name" name="name" type="text" placeholder="Your full name" required /></label>
+            <label><span>Email *</span><input id="email" name="email" type="email" placeholder="you@company.com" required /></label>
+          </div>
+          <div class="form-row">
+            <label><span>Company</span><input id="company" name="company" type="text" placeholder="Optional" /></label>
+            <label><span>Services *</span>
+              <select id="projectType" name="projectType" required>
+                <option value="">Select…</option>
+                <option>Marketing Website</option>
+                <option>Business Website (Ecommerce)</option>
+                <option>Web Application</option>
+                <option>Database Design</option>
+                <option>Prototype</option>
+                <option>Complete System Complete</option>
+                <option>Technical Project Management</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label><span>Budget range</span>
+              <select id="budget" name="budget">
+                <option value="">Select…</option>
+                <option>$500–$1000</option><option>$5k–$25k</option><option>$25k+</option>
+              </select>
+            </label>
+            <label><span>Timeline</span>
+              <select id="timeline" name="timeline">
+                <option value="">Select…</option>
+                <option>ASAP</option><option>1–2 months</option><option>3–6 months</option><option>Flexible</option>
+              </select>
+            </label>
+          </div>
+          <label><span>Project notes</span><textarea id="notes" name="notes" placeholder="What are you building? Goals, users, success criteria."></textarea></label>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Send inquiry</button>
+          </div>
+          <p class="form-note" id="formNote">Sending opens your email app with your details filled in, addressed to OriginCodeFoundry@outlook.com.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>&copy; <span class="yr">2026</span> Origin Code Foundry</span>
+    
+  </footer>
+  <script>
+    document.querySelectorAll('.yr').forEach(e => e.textContent = new Date().getFullYear());
+    // Prefill from the Services page scope picker (?type=...&features=...&timeline=...)
+    const q = new URLSearchParams(location.search);
+    const pick = (id, val) => {
+      const el = document.getElementById(id);
+      if (val && [...el.options].some(o => o.value === val || o.text === val)) el.value = val;
+    };
+    pick('projectType', q.get('type'));
+    pick('timeline', q.get('timeline'));
+    const feats = q.getAll('features');
+    const note = q.get('note');
+    if (note) document.getElementById('notes').value = note + '\n\n';
+    if (feats.length) document.getElementById('notes').value += 'Features I need: ' + feats.join(', ') + '\n\n';
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(e.target));
+      const subject = `Project inquiry: ${d.projectType} — ${d.name}`;
+      const body = [
+        `Name: ${d.name}`, `Email: ${d.email}`, `Company: ${d.company || '-'}`,
+        `Project type: ${d.projectType}`, `Budget: ${d.budget || '-'}`, `Timeline: ${d.timeline || '-'}`,
+        '', d.notes || ''
+      ].join('\n');
+      const url = `mailto:OriginCodeFoundry@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      try { window.location.href = url; } catch (err) {}
+      document.getElementById('formNote').textContent = "Your email app should open with the message ready to send. If it didn't, send your details to OriginCodeFoundry@outlook.com.";
+    });
+  </script>
+</body>
+</html>
