@@ -1376,3 +1376,27 @@ body.home main { gap: clamp(2.5rem, 6vw, 5rem); }
 
 /* journey section sits full-width under the Services split */
 .svc-split ~ .tj { width: min(88rem, 100%); }
+
+/* =========================================================
+   HOME — dial on its own: the outer dial turns toward the
+   selected label while the words in the middle stay level
+   ========================================================= */
+.hx-frame-body img,
+.hx-frame-body[data-turn] img {
+  transform: none;
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+.dial-gear {
+  position: absolute;
+  z-index: 1;
+  left: 60.26%;
+  top: 47.35%;
+  width: 39.83%;
+  aspect-ratio: 1;
+  background: url('images/ocf-dial-gear.webp') center / contain no-repeat;
+  transform: translate(-50%, -50%) rotate(var(--ring, 0deg));
+  transition: transform 0.8s cubic-bezier(0.3, 1.35, 0.5, 1);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .dial-gear { transition: none; } }
